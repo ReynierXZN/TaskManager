@@ -17,6 +17,11 @@ export class TaskService {
     return this.tasks;
   }
 
+  deleteTask(id: number) {
+  this.tasks = this.tasks.filter(task => task.id !== id);
+}
+
+
   addTask(title: string) {
     if (!title.trim()) return;
     this.tasks.push({ id: this.nextId++, title, completed: false });
@@ -29,5 +34,13 @@ export class TaskService {
 
   getTotalTasks(): number {
     return this.tasks.length;
+  }
+
+  getCompletedTasks(): number {
+    return this.tasks.filter(t => t.completed).length;
+  }
+
+  getRemainingTasks(): number {
+    return this.tasks.filter(t => !t.completed).length;
   }
 }
